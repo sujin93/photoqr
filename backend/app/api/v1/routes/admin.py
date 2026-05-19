@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for, session
+from flask import Blueprint, render_template, request, redirect, url_for, session, send_file
 from backend.app.core.database import SessionLocal
 from backend.app.models.event import Event
 from backend.app.models.user import User
@@ -273,3 +273,13 @@ def browse_directories():
         }
     except Exception as e:
         return {"error": str(e)}, 500
+
+@admin_bp.route("/admin/events/download_qr/<int:event_id>")
+def download_qr(event_id):
+    if not is_authenticated():
+        return redirect(url_for('admin.login'))
+    
+    qr_path = os.path.abspath(f"backend/app/static/qr/event_{event_id}.png")
+    if os.path.exists(qr_path):
+        return send_file(qr_path, as_attachment=True, download_name=f"QR_Event_{event_id}.png")
+    return "QR code not found", 404

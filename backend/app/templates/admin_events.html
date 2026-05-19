@@ -322,7 +322,7 @@
 
                 <div class="event-actions">
                     <a href="/gallery-view/{{ event.id }}" target="_blank" class="btn btn-outline">View</a>
-                    <a href="/static/qr/event_{{ event.id }}.png" download class="btn btn-outline">QR</a>
+                    <a href="/admin/events/download_qr/{{ event.id }}" class="btn btn-outline">QR</a>
                     
                     {% if user_role == 'admin' %}
                     <a href="/admin/events/edit/{{ event.id }}" class="btn btn-outline">Edit</a>
